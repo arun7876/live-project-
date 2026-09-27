@@ -2,7 +2,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { Bot, User, Send, Mic, Loader2, Sparkles } from "lucide-react";
 import { LiaCommentsSolid } from "react-icons/lia";
 
-const chatApiUrl = import.meta.env.VITE_CHAT_API_URL || "http://localhost:5001";
+const chatApiUrl = import.meta.env.VITE_CHAT_API_URL || (import.meta.env.PROD
+  ? "https://hcp-chat-api.onrender.com"
+  : "http://localhost:5001");
 
 /* ── Typing Indicator ─────────────────────────── */
 const TypingIndicator = () => (
