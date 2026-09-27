@@ -3,13 +3,13 @@ import { initializeApp } from "firebase/app";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAlIYN6isMs_poWiDFtPUki5OldmeJ_SuQ",
-  authDomain: "hcp-project-ea356.firebaseapp.com",
-  projectId: "hcp-project-ea356",
-  storageBucket: "hcp-project-ea356.firebasestorage.app",
-  messagingSenderId: "603304178809",
-  appId: "1:603304178809:web:26e933d3cd6d6ca198d0a8",
-  measurementId: "G-EPVP2QP5XY"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 };
 
 const app = initializeApp(firebaseConfig);

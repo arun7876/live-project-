@@ -44,9 +44,7 @@ app.post("/chat", async (req, res) => {
     }
 
     if (!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY_HERE") {
-        return res.status(500).json({
-            reply: "Gemini API key is not configured on the chat server. Add GEMINI_API_KEY in Render environment variables.",
-        });
+        return res.json({ reply: fallbackHealthReply(userMessage) });
     }
 
     // Retry up to 3 times on failure
